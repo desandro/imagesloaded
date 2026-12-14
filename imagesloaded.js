@@ -247,7 +247,7 @@ LoadingImage.prototype.confirm = function( isLoaded, message ) {
   this.isLoaded = isLoaded;
   let { parentNode } = this.img;
   // emit progress with parent <picture> or self <img>
-  let elem = parentNode.nodeName === 'PICTURE' ? parentNode : this.img;
+  let elem = parentNode && parentNode.nodeName === 'PICTURE' ? parentNode : this.img;
   this.emitEvent( 'progress', [ this, elem, message ] );
 };
 
