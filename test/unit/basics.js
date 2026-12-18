@@ -23,3 +23,11 @@ QUnit.test( 'basics', function( assert ) {
   } );
 
 } );
+
+QUnit.test( 'non-iterable array-like elements', function( assert ) {
+  let img = document.querySelector('#mario-with-shell');
+  let collection = { 0: img, length: 1 };
+  let loader = new imagesLoaded( collection );
+  assert.deepEqual( loader.elements, [ img ], 'converted collection to an array' );
+  assert.equal( loader.images.length, 1, 'found one image' );
+} );
